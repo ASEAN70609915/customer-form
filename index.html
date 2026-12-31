@@ -680,9 +680,9 @@
       </div>
       <div class="field-group full">
         <div class="field">
-          <label>雇主 Email<span class="req">*</span></label>
+          <label>雇主 Email（選填，沒有可留空）</label>
           <input type="email" id="applicantEmail" placeholder="example@email.com">
-          <span class="err-msg" id="err-applicantEmail">請填寫正確 Email</span>
+          <span class="err-msg" id="err-applicantEmail">Email 格式不正確，沒有 Email 可留空</span>
         </div>
       </div>
       <div class="field-group full">
@@ -1018,7 +1018,7 @@ function capturePhoto() {
 
 // ── Progress highlight ──
 function updateProgress() {
-  const s1 = ['applicantName','applicantBirth','applicantID','applicantPhone','applicantEmail','applicantAddress'];
+  const s1 = ['applicantName','applicantBirth','applicantID','applicantPhone','applicantAddress'];
   const s2 = ['patientName','patientBirth','patientID','patientAddress','workAddress'];
   const s1done = s1.every(id => document.getElementById(id).value.trim());
   const s2done = s2.every(id => document.getElementById(id).value.trim()) && document.querySelector('input[name="firstHire"]:checked');
@@ -1046,7 +1046,7 @@ function validateAll() {
   if(!val('applicantBirth', v=>v.length>0, 'err-applicantBirth')) ok=false;
   if(!val('applicantID', v=>/^[A-Z][12]\d{8}$/.test(v), 'err-applicantID')) ok=false;
   if(!val('applicantPhone', v=>v.length>=8, 'err-applicantPhone')) ok=false;
-  if(!val('applicantEmail', v=>/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v), 'err-applicantEmail')) ok=false;
+  if(!val('applicantEmail', v=>v===''||/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v), 'err-applicantEmail')) ok=false;
   if(!val('applicantAddress', v=>v.length>0, 'err-applicantAddress')) ok=false;
   if(!val('patientName', v=>v.length>0, 'err-patientName')) ok=false;
   if(!val('patientBirth', v=>v.length>0, 'err-patientBirth')) ok=false;
